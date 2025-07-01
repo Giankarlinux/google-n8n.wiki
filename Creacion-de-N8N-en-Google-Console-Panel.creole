@@ -1,0 +1,25 @@
+Welcome to the google-n8n wiki!
+google-n8n
+<h1> Creacion de un docker n8n  en GCP </h1>
+
+**Paso 0** > 
+Instalar una instancia en Google con acceso en firewall a HTTP, HTTPS y SSH de preferencia con 4 GB de RAM y 20 GB  de especio en disco
+
+**Paso 1 Actualizacion del sistema**> 
+sudo apt update
+
+Paso 2 Instalacion del docker 
+sudo apt install docker.io
+Paso 3 Iniciando el servicio de docker
+sudo systemctl start docker
+Paso 4 habilitando el servicio de docker 
+sudo systemctl enable docker
+Paso 5 Descargar imagen de server docker N8N
+sudo docker run -d --restart unless-stopped -it \
+--name n8n \
+-p 5678:5678 \
+-e N8N_HOST="your-domain.com" \
+-e WEBHOOK_TUNNEL_URL="https://your-domain.com/" \
+-e WEBHOOK_URL="https://your-domain.com/" \
+-v ~/.n8n:/root/.n8n \
+n8nio/n8n
